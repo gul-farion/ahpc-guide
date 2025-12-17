@@ -1,0 +1,116 @@
+[
+  {
+    "type": "cabinet",
+    "name": "Актовый зал",
+    "description": "Просторное помещение для мероприятий и собраний.",
+    "image": "/src/assets/gallery/cabs/assembly.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Уголок литературы",
+    "description": "Уютное место для чтения.",
+    "image": "/src/assets/gallery/cabs/books.jpg"
+  },
+  {
+      "type": "cabinet",
+      "name": "Столовая",
+      "description": "Место для покупки и приема пищи между занятиями.",
+      "image": "/src/assets/gallery/cabs/canteen.jpg"
+    },
+  {
+    "type": "cabinet",
+    "name": "Второй выход",
+    "description": "Запасной выход из здания во втором кампусе.",
+    "image": "/src/assets/gallery/cabs/secondExit.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Кабинет заместителя директора по воспитательной работе",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/105.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Главная бухгалтерия",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/116.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Бухгалтерия",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/117.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Отдел кадров",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/118.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Кабинет заместителя директора по учебно-производственной части",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/121.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Кабинет заместителя директора по профессиональному обучению",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/144.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Кабинет заместителя директора по учебно-методической части",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/203.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Приемная часть",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/204.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Кабинет заместителя директора по учебной части",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/205.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Учебная часть",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/206.jpg"
+  },
+  {
+    "type": "item",
+    "name": "Государственные символы",
+    "description": "Во втором кампусе ",
+    "image": "/src/assets/gallery/items/assets.jpg"
+  },
+  {
+    "type": "item",
+    "name": "Исторические достояния",
+    "description": "Экспонаты, отражающие историю казахской культуры.",
+    "image": "/src/assets/gallery/items/exhibits.jpg"
+  },
+  {
+    "type": "item",
+    "name": "Настенный стенд",
+    "description": "На втором этаже",
+    "image": "/src/assets/gallery/items/show-1.jpg"
+  },
+  {
+    "type": "item",
+    "name": "Настенный стенд 2",
+    "description": "На втором этаже",
+    "image": "/src/assets/gallery/items/show-2.jpg"
+  },
+  {
+    "type": "item",
+    "name": "Великие писатели",
+    "description": "Настенные портреты",
+    "image": "/src/assets/gallery/items/writers.jpg"
+  }
+]

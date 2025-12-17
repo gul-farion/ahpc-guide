@@ -1,0 +1,75 @@
+.tour-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tour-menu__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+}
+
+.tour-menu__content {
+  position: relative;
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px 16px;
+  width: 90vw;
+  max-width: 340px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tour-menu__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #4f8cff;
+  cursor: pointer;
+}
+
+.tour-menu__input {
+  margin: 16px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #eaf4ff;
+  font-size: 1rem;
+}
+
+.tour-menu__results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tour-menu__result {
+  background: #eaf4ff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 1rem;
+  color: #222;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tour-menu__result:hover {
+  background: #4f8cff;
+  color: #fff;
+}
+
+.tour-menu__empty {
+  color: #aaa;
+  text-align: center;
+  margin-top: 12px;
+}

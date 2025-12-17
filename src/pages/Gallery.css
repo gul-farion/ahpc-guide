@@ -1,0 +1,77 @@
+.gallery__card {
+  background: linear-gradient(135deg, #2E2C84 60%, #1B196B 100%);
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(46,44,132,0.08);
+  border: 2px solid #eaf4ff;
+  padding: 16px 12px 12px 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.gallery__card-img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.gallery__card-info h3 {
+  font-size: 1.1rem;
+  margin: 0 0 6px 0;
+  color: #fff;
+}
+.gallery__card-info p {
+  font-size: 0.97rem;
+  color: #e0e6f7;
+  margin: 0;
+}
+.gallery {
+  padding: 24px 8px;
+  background: #f7f8fa;
+  min-height: 100vh;
+  animation: fadeIn 0.7s ease;
+}
+
+.gallery h2 {
+  text-align: center;
+  color: #4f8cff;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  justify-items: center;
+}
+
+.gallery__item {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  overflow: hidden;
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.2s;
+}
+
+.gallery__item img:hover {
+  transform: scale(1.05);
+}
