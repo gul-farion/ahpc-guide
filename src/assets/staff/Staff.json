@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Мухамбетпаизова Женискул Сагидоллина",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Dir.png",
+    "role": "Директор колледжа"
+  },
+  {
+    "name": "Утеулиев Ержан Бактыбаевич",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Erzhan-Utitliev.png",
+    "role": "Заместитель директора по учебной работе"
+  },
+  {
+    "name": "Мухтаров Абзал Танжарбаевич",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Muhtarov-Abzal.png",
+    "role": "Заместитель директора по учебно-производственной работе"
+  },
+  {
+    "name": "Кылышбаева Куралай Мураткызы",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Kuralai_Muratovna.png",
+    "role": "Заместитель директора по учебно-методической работе"
+  },
+  {
+    "name": "Абиева Жайнагуль Шакеновна",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Jainagul_Shackenovna.png",
+    "role": "Заместитель директора по воспитательной работе"
+  },
+  {
+    "name": "Хайруллаев Ринат Аскерович",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Rinat-Askerovich.png",
+    "role": "Заместитель директора по информационным технологиям"
+  },
+  {
+    "name": "Карашев Асылбек Амантаевич",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Karazhev-Asilbek.png",
+    "role": "Заместитель директора по профессиональному обучению"
+  },
+  {
+    "name": "Муканов Сейткали Умбетязович",
+    "image": "https://ahpc.edu.kz/img/collegeManagement/Seetkali.png",
+    "role": "Заместитель директора по хозяйственной работе"
+  }
+]

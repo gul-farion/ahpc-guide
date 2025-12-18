@@ -1,25 +1,23 @@
 import React from "react";
 import "./Staff.css";
+import staff from "../assets/staff/Staff.json";
 
-const staff = [
-  { name: "Иван Петров", role: "Директор", photo: "/assets/staff1.jpg" },
-  { name: "Мария Иванова", role: "Завуч", photo: "/assets/staff2.jpg" },
-  { name: "Сергей Кузнецов", role: "Преподаватель математики", photo: "/assets/staff3.jpg" },
-  { name: "Ольга Смирнова", role: "Преподаватель информатики", photo: "/assets/staff4.jpg" }
-];
+const StaffCard = ({ name, role, image }) => (
+  <div className="staff__card-modern">
+    <img src={image} alt={name} className="staff__photo-modern" />
+    <div className="staff__info-modern">
+      <h1 className="staff__name-modern">{name}</h1>
+      <p className="staff__role-modern">{role}</p>
+    </div>
+  </div>
+);
 
 const Staff = () => (
   <main className="staff">
-    <h2>Сотрудники и преподаватели</h2>
-    <div className="staff__list">
+    <h2 style={{fontSize: '2rem'}}>Руководство колледжа</h2>
+    <div className="staff__list-modern">
       {staff.map((person) => (
-        <div className="staff__card" key={person.name}>
-          <img src={person.photo} alt={person.name} className="staff__photo" />
-          <div className="staff__info">
-            <h3>{person.name}</h3>
-            <p>{person.role}</p>
-          </div>
-        </div>
+        <StaffCard key={person.name} {...person} />
       ))}
     </div>
   </main>

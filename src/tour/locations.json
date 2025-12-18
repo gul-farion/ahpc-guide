@@ -4,84 +4,84 @@
       "id": 0,
       "name": "Старт",
       "image": "src/assets/locations/start.jpg",
-      "description": "Вы на старте тура.",
-      "type": "start"
+      "description": "Вы у самого входа в колледж. Добро пожаловать! Листая дальше вы увидете основной кампус колледжа.",
+      "type": "left"
     },
     {
       "id": 1,
-      "name": "Правое крыло 1",
-      "image": "src/assets/locations/right/right-1.jpg",
-      "description": "Вы в правом крыле, локация 1.",
+      "name": "Старт",
+      "image": "src/assets/locations/start.jpg",
+      "description": "Вы у самого входа в колледж. Добро пожаловать! Листая дальше вы увидете второй кампус колледжа.",
       "type": "right"
     },
     {
       "id": 2,
-      "name": "Правое крыло 2",
-      "image": "src/assets/locations/right/right-2.jpg",
-      "description": "Вы в правом крыле, локация 2.",
+      "name": "Правое крыло 1",
+      "image": "src/assets/locations/right/right-1.jpg",
+      "description": "Проход во второй кампус.",
       "type": "right"
     },
     {
       "id": 3,
-      "name": "Правое крыло 3",
-      "image": "src/assets/locations/right/right-3.jpg",
-      "description": "Вы в правом крыле, локация 3.",
+      "name": "Правое крыло 2",
+      "image": "src/assets/locations/right/right-2.jpg",
+      "description": "Лестница на следующие этажи. На этом этаже расположены кабинеты для учебы с лабораторным оборудованием, а так же кабинет заместителя директора по воспитательной работе, и кабинет для совещания.",
       "type": "right"
     },
     {
       "id": 4,
-      "name": "Правое крыло 4",
-      "image": "src/assets/locations/right/right-4.jpg",
-      "description": "Вы в правом крыле, локация 4.",
+      "name": "Правое крыло 3",
+      "image": "src/assets/locations/right/right-3.jpg",
+      "description": "Табличка - ориентировка по этажам ",
       "type": "right"
     },
     {
       "id": 5,
-      "name": "Правое крыло 5",
-      "image": "src/assets/locations/right/right-5.jpg",
-      "description": "Вы в правом крыле, локация 5.",
+      "name": "Правое крыло 4",
+      "image": "src/assets/locations/right/right-4.jpg",
+      "description": "Второй этаж второго кампуса. Здесь расположены кабинеты для учебы с лабораторным оборудованием, а так же кабинет заместителя директора по учебно-производственной части, и кабинет заместителя директора по профессиональному обучению.",
       "type": "right"
     },
     {
       "id": 6,
-      "name": "Правое крыло 6",
-      "image": "src/assets/locations/right/right-6.jpg",
-      "description": "Вы в правом крыле, локация 6.",
+      "name": "Правое крыло 5",
+      "image": "src/assets/locations/right/right-5.jpg",
+      "description": "Третий этаж второго кампуса. Здесь расположены кабинеты информатики и IT . Так же находится кабинет заместителя директора по ИТ.",
       "type": "right"
     },
     {
       "id": 7,
+      "name": "Правое крыло 6",
+      "image": "src/assets/locations/right/right-6.jpg",
+      "description": "Четвертый этаж второго кампуса. Здесь расположены кабинеты кабинеты гумунитарных наук.",
+      "type": "right"
+    },
+    {
+      "id": 8,
       "name": "Правое крыло 7",
       "image": "src/assets/locations/right/right-7.jpg",
-      "description": "Вы в правом крыле, локация 7.",
+      "description": "Пятый этаж второго кампуса. Здесь расположены кабинеты иностранных языков и естественных наук.",
       "type": "right"
     },
     {
       "id": -1,
       "name": "Левое крыло 1",
       "image": "src/assets/locations/left/left-1.jpg",
-      "description": "Вы в левом крыле, локация 1.",
+      "description": "Корридор основного кампуса,тут находятся медпункт, кабинеты руководства (справа) так же библиотека, портзал и столовая (слева)",
       "type": "left"
     },
     {
       "id": -2,
       "name": "Левое крыло 2",
       "image": "src/assets/locations/left/left-2.jpg",
-      "description": "Вы в левом крыле, локация 2.",
+      "description": "Продолжение корридора,тут находятся мастерские (корридор справа), далее расположены лаборатории",
       "type": "left"
     },
     {
       "id": -3,
       "name": "Левое крыло 3",
-      "image": "src/assets/locations/left/left-3.jpg",
-      "description": "Вы в левом крыле, локация 3.",
-      "type": "left"
-    },
-    {
-      "id": -4,
-      "name": "Левое крыло 4",
       "image": "src/assets/locations/left/left-4.jpg",
-      "description": "Вы в левом крыле, локация 4.",
+      "description": "В конце корридора для продвижения нужно свернуть направо, здесь расположены автомастерские и спортзал(слева лестница наверх)",
       "type": "left"
     }
   ]

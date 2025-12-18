@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+
+import React, { useState, useRef } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -8,87 +9,27 @@ import "./TourGuide.css";
 const allLocations = locationsData.locations;
 
 const TourGuide = () => {
-  // 'right' or 'left'
+
   const [branch, setBranch] = useState('right');
   const [infoOpen, setInfoOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const swiperRef = useRef(null);
 
-  // Filter locations by branch
   const filteredLocations = branch === 'right'
     ? allLocations.filter(loc => loc.type === 'right')
     : allLocations.filter(loc => loc.type === 'left');
 
-  // Show info for current slide
   const currentLocation = filteredLocations[activeIndex] || filteredLocations[0];
 
   return (
-    <main className="tour-guide" style={{ minHeight: '100vh', background: '#f7f8fa', position: 'relative' }}>
-      {/* Overlay Buttons */}
-      <div
-        className="tour-guide__overlay-buttons tour-guide__overlay-buttons--visible"
-        style={{
-          position: "absolute",
-          top: 16,
-          left: 0,
-          width: "100%",
-          display: "flex",
-          justifyContent: "space-between",
-          zIndex: 10,
-          padding: "0 16px",
-          pointerEvents: "none"
-        }}
-      >
-        <button
-          className="tour-guide__menu-btn tour-guide__overlay-btn"
-          onClick={() => setMenuOpen(true)}
-          title="Меню"
-          style={{
-            background: "rgba(0,0,0,0.7)",
-            color: "#fff",
-            border: "none",
-            borderRadius: 24,
-            width: 48,
-            height: 48,
-            fontSize: 28,
-            fontWeight: 700,
-            boxShadow: "0 2px 8px #0006",
-            pointerEvents: "auto",
-            cursor: "pointer"
-          }}
-        >
-          <span className="tour-guide__menu-icon">☰</span>
-        </button>
-        <button
-          className="tour-guide__info-btn tour-guide__overlay-btn"
-          onClick={() => setInfoOpen(true)}
-          title="Информация"
-          style={{
-            background: "rgba(0,0,0,0.7)",
-            color: "#fff",
-            border: "none",
-            borderRadius: 24,
-            width: 48,
-            height: 48,
-            fontSize: 28,
-            fontWeight: 700,
-            boxShadow: "0 2px 8px #0006",
-            pointerEvents: "auto",
-            cursor: "pointer"
-          }}
-        >
-          <span className="tour-guide__info-icon">i</span>
-        </button>
-      </div>
-
-      {/* Swiper for branch */}
+    <main className="tour-guide">
       <Swiper
         style={{
-          height: 'calc(100vh - 70px)',
+          height: '100vh',
           width: '100vw',
-          marginTop: 0,
-          marginBottom: 0,
-          paddingBottom: 0,
+          margin: 0,
+          padding: 0,
         }}
         onSlideChange={swiper => setActiveIndex(swiper.activeIndex)}
         initialSlide={0}
@@ -96,15 +37,16 @@ const TourGuide = () => {
         slidesPerView={1}
         centeredSlides={false}
         allowTouchMove={true}
+        onSwiper={swiper => { swiperRef.current = swiper; }}
       >
-        {filteredLocations.map((location, index) => (
+        {filteredLocations.map((location) => (
           <SwiperSlide key={location.id}>
             <div className="tour-guide__slide" style={{
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              height: 'calc(100vh - 110px)',
+              height: '100vh',
               width: '100vw',
               background: '#fff',
               position: 'relative',
@@ -116,8 +58,8 @@ const TourGuide = () => {
                 style={{
                   width: '100vw',
                   maxWidth: 500,
-                  height: '80vh',
-                  maxHeight: 'calc(100vh - 120px)',
+                  height: '100vh',
+                  maxHeight: '100vh',
                   objectFit: 'contain',
                   borderRadius: 18,
                   boxShadow: '0 2px 12px rgba(0,0,0,0.08)',
@@ -127,48 +69,73 @@ const TourGuide = () => {
                   pointerEvents: 'auto',
                 }}
               />
-              <div
-                className="tour-guide__slide-title"
-                style={{
-                  marginTop: 12,
-                  width: '100%',
-                  textAlign: 'center',
-                  color: '#222',
-                  fontWeight: 700,
-                  fontSize: '1.2rem',
-                  textShadow: '0 2px 8px #fff',
-                }}
-              >
-                {location.name}
-              </div>
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
-
-      {/* Branch Switch Button */}
-      <div style={{
-        position: 'fixed',
-        left: 0,
-        bottom: 0,
-        width: '100vw',
-        background: '#fff',
-        boxShadow: '0 -2px 12px rgba(0,0,0,0.08)',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: '12px 0',
-        zIndex: 20
-      }}>
+      <div
+        className="tour-guide__bottom-controls"
+        style={{
+          position: "absolute",
+          left: 0,
+          bottom: 60,
+          width: "100vw",
+          background: "rgba(255,255,255,0.95)",
+          boxShadow: "0 -2px 12px rgba(0,0,0,0.08)",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "8px 0",
+          zIndex: 30,
+          gap: 16,
+          pointerEvents: "auto"
+        }}
+      >
+        <button
+          className="tour-guide__menu-btn tour-guide__overlay-btn"
+          onClick={() => setMenuOpen(true)}
+          title="Меню"
+          style={{
+            background: 'linear-gradient(135deg, #2E2C84 60%, #1B196B 100%)',
+            color: "#fff",
+            borderRadius: 24,
+            fontSize: 24,
+            fontWeight: 700,
+            boxShadow: "0 2px 8px #0006",
+            pointerEvents: "auto",
+            cursor: "pointer",
+            marginRight: 12,
+            marginLeft: 12,
+          }}
+        >
+          <span className="tour-guide__menu-icon">☰</span>
+        </button>
+        <button
+          className="tour-guide__info-btn tour-guide__overlay-btn"
+          onClick={() => setInfoOpen(true)}
+          title="Информация"
+          style={{
+            background: 'linear-gradient(135deg, #2E2C84 60%, #1B196B 100%)',
+            color: "#fff",
+            borderRadius: 24,
+            fontSize: 24,
+            fontWeight: 700,
+            boxShadow: "0 2px 8px #0006",
+            pointerEvents: "auto",
+            cursor: "pointer",
+            marginRight: 12
+          }}
+        >
+          <span className="tour-guide__info-icon">i</span>
+        </button>
         <button
           onClick={() => { setBranch(branch === 'right' ? 'left' : 'right'); setActiveIndex(0); }}
           style={{
-            background: '#4f8cff',
+            fontFamily: 'inherit',
+            background: 'linear-gradient(135deg, #2E2C84 60%, #1B196B 100%)',
             color: '#fff',
             border: 'none',
             borderRadius: 24,
-            width: 180,
-            height: 48,
             fontSize: 18,
             fontWeight: 700,
             boxShadow: '0 2px 8px #4f8cff22',
@@ -181,7 +148,6 @@ const TourGuide = () => {
         </button>
       </div>
 
-      {/* Info Modal */}
       {infoOpen && (
         <div className="tour-guide__modal tour-guide__modal--info" style={{
           position: 'fixed',
@@ -203,6 +169,7 @@ const TourGuide = () => {
             width: '90vw',
             boxShadow: '0 2px 16px #0002',
             position: 'relative',
+            color: '#333',
           }}>
             <button
               className="tour-guide__modal-close"
@@ -220,13 +187,13 @@ const TourGuide = () => {
             >
               ×
             </button>
-            <h3 style={{marginTop: 0}}>{currentLocation.name}</h3>
-            <p>{currentLocation.description}</p>
+            <h2 style={{marginTop: 0}}>{currentLocation.name}</h2>
+            <p style={{fontSize: '1.2rem'}}>{currentLocation.description}</p>
           </div>
         </div>
       )}
 
-      {/* Menu Modal (stub) */}
+      {/* Menu Modal */}
       {menuOpen && (
         <div className="tour-guide__modal tour-guide__modal--menu" style={{
           position: 'fixed',
@@ -246,8 +213,11 @@ const TourGuide = () => {
             padding: 24,
             maxWidth: 340,
             width: '90vw',
+            maxHeight: '80vh',
+            overflow: 'auto',
             boxShadow: '0 2px 16px #0002',
             position: 'relative',
+            color: '#333',
           }}>
             <button
               className="tour-guide__modal-close"
@@ -265,8 +235,49 @@ const TourGuide = () => {
             >
               ×
             </button>
-            <h3 style={{marginTop: 0}}>Меню навигации</h3>
-            <p>Здесь будет быстрый переход по локациям.</p>
+            <h3 style={{marginTop: 0, marginBottom: 16}}>Меню навигации</h3>
+            <p style={{fontSize: 14, color: '#666', marginBottom: 16}}>
+              {branch === 'right' ? 'Правое крыло' : 'Левое крыло'}
+            </p>
+            <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
+              {filteredLocations.map((location, index) => (
+                <button
+                  key={location.id}
+                  onClick={() => {
+                    if (swiperRef.current) {
+                      swiperRef.current.slideTo(index);
+                    }
+                    setActiveIndex(index);
+                    setMenuOpen(false);
+                  }}
+                  style={{
+                    background: index === activeIndex ? 'linear-gradient(135deg, #2E2C84 60%, #1B196B 100%)' : '#f7f8fa',
+                    color: index === activeIndex ? '#fff' : '#333',
+                    border: 'none',
+                    borderRadius: 12,
+                    padding: '12px 16px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    fontSize: 16,
+                    fontWeight: index === activeIndex ? 700 : 500,
+                    transition: 'background 0.2s, transform 0.2s',
+                    boxShadow: index === activeIndex ? '0 2px 8px rgba(46, 44, 132, 0.2)' : 'none',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (index !== activeIndex) {
+                      e.currentTarget.style.background = '#eaf4ff';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (index !== activeIndex) {
+                      e.currentTarget.style.background = '#f7f8fa';
+                    }
+                  }}
+                >
+                  {location.name}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       )}

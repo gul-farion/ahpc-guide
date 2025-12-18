@@ -39,7 +39,7 @@ const ProgramCard = ({
 
 const Programs = () => (
   <main className="programs">
-    <h2>Специальности</h2>
+    <h2 style={{fontSize: '2rem'}}>Специальности</h2>
     <div className="programs__list">
       {programs.map((prog) => (
         <ProgramCard key={prog.title} {...prog} />

@@ -48,7 +48,7 @@
   background: #4f8cff;
   color: #fff;
   border-radius: 0 0 24px 24px;
-  box-shadow: 0 4px 24px rgba(79,140,255,0.12);
+  box-shadow: 0 4px 24px rgba(79, 140, 255, 0.12);
 }
 
 .tour-guide__menu-btn {
@@ -58,6 +58,10 @@
   color: #fff;
   margin-right: 12px;
   cursor: pointer;
+}
+
+.tour-guide__overlay-btn {
+  
 }
 
 .tour-guide__scene {
@@ -71,7 +75,7 @@
   width: 90vw;
   max-width: 340px;
   border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   margin-bottom: 12px;
   object-fit: cover;
 }
@@ -91,7 +95,7 @@
   width: 48px;
   height: 48px;
   font-size: 1.5rem;
-  box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+  box-shadow: 0 2px 8px rgba(79, 140, 255, 0.08);
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }

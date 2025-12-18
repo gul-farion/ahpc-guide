@@ -12,45 +12,78 @@
   font-size: 1.5rem;
 }
 
-.staff__list {
+/* Modern staff card styles */
+.staff__list-modern {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  padding-bottom: 24px;
 }
 
-.staff__card {
+.staff__card-modern {
   background: #fff;
   border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-  width: 140px;
-  padding: 16px 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  width: 95vw;
+  max-width: 420px;
+  padding: 24px 18px 18px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.2s;
+  border: 1.5px solid #dbeafe;
+  transition: box-shadow 0.2s, border 0.2s, transform 0.2s;
+  position: relative;
 }
-
-.staff__card:hover {
-  transform: translateY(-4px) scale(1.04);
+.staff__card-modern:hover {
+  box-shadow: 0 4px 24px rgba(79,140,255,0.10);
+  border: 1.5px solid #4f8cff;
+  transform: translateY(-2px) scale(1.01);
 }
-
-.staff__photo {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+.staff__photo-modern {
+  width: 250px;
+  height: 250px;
+  border-radius: 12px;
   object-fit: cover;
-  margin-bottom: 8px;
+  margin-bottom: 18px;
+  background: #f7f8fa;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
-
-.staff__info h3 {
+.staff__info-modern {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.staff__name-modern {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #14213d;
+  margin-bottom: 2px;
+}
+.staff__role-modern {
   font-size: 1rem;
-  margin: 0;
-  color: #222;
+  color: #4f8cff;
+  font-weight: 500;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
-
-.staff__info p {
-  font-size: 0.9rem;
-  color: #666;
-  margin: 2px 0 0 0;
+.staff__more-btn {
+  margin-top: 8px;
+  background: #14213d;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(20,33,61,0.08);
+  transition: background 0.2s, transform 0.2s;
+}
+.staff__more-btn:active {
+  background: #4f8cff;
+  transform: scale(0.97);
 }

@@ -22,9 +22,16 @@
   padding: 8px 12px;
   border-radius: 12px;
   transition: background 0.2s, color 0.2s;
+  display: flex;
+
 }
 
 .mobile-nav a.active {
   background: #eaf4ff;
   color: #222;
+}
+.mobile-nav__icons {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 4px;
 }

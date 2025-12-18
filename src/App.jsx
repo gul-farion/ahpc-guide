@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './App.css';
 import DesktopBlocker from './components/DesktopBlocker';
 import { Routes, Route } from 'react-router-dom';
@@ -9,15 +8,15 @@ import Programs from './pages/Programs';
 import Gallery from './pages/Gallery';
 import TourGuide from './tour/TourGuide';
 
-// function isMobile() {
+// !function isMobile() {
 //   return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 // }
 
 
 function App() {
-  // const [isMobileDevice] = useState(isMobile());
+  // !const [isMobileDevice] = useState(isMobile());
 
-  // if (!isMobileDevice) {
+  // !if (!isMobileDevice) {
   //   return <DesktopBlocker />;
   // }
 
