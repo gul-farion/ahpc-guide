@@ -1,23 +1,43 @@
-import React from "react";
+import { motion } from "framer-motion";
 import "./Staff.css";
 import staff from "../assets/staff/Staff.json";
 
-const StaffCard = ({ name, role, image }) => (
-  <div className="staff__card-modern">
-    <img src={image} alt={name} className="staff__photo-modern" />
-    <div className="staff__info-modern">
-      <h1 className="staff__name-modern">{name}</h1>
-      <p className="staff__role-modern">{role}</p>
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i = 0) => ({
+    opacity: 1, y: 0,
+    transition: { duration: 0.5, delay: i * 0.1, ease: [0.34, 1.56, 0.64, 1] },
+  }),
+};
+
+const StaffCard = ({ name, role, image, idx }) => (
+  <motion.div
+    className="staff__card"
+    custom={idx}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, margin: "-40px" }}
+    variants={fadeUp}
+  >
+    <div className="staff__img-wrap">
+      <img src={image} alt={name} className="staff__img" />
     </div>
-  </div>
+    <div className="staff__info">
+      <h3 className="staff__name">{name}</h3>
+      <p className="staff__role">{role}</p>
+    </div>
+  </motion.div>
 );
 
 const Staff = () => (
   <main className="staff">
-    <h2 style={{fontSize: '2rem'}}>Руководство колледжа</h2>
-    <div className="staff__list-modern">
-      {staff.map((person) => (
-        <StaffCard key={person.name} {...person} />
+    <div className="staff__header">
+      <span className="staff__tag">Команда</span>
+      <h2>Руководство колледжа</h2>
+    </div>
+    <div className="staff__list">
+      {staff.map((person, idx) => (
+        <StaffCard key={person.name} {...person} idx={idx} />
       ))}
     </div>
   </main>

@@ -1,72 +1,137 @@
+/* =============================================
+   GLOBAL DESIGN SYSTEM — AHPC Guide
+   Minimal · Glass · Modern
+   ============================================= */
+
+/* ── Inter font ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
 :root {
-  font-family: Jost;
-  line-height: 1.5;
-  font-weight: 400;
+  /* ── Color palette ── */
+  --color-primary:       #2e2c84;
+  --color-primary-dark:  #1b196b;
+  --color-primary-light: #4a48a0;
+  --color-accent:        #4f8cff;
+  --color-accent-light:  #7aaaff;
+  --color-bg:            #f4f5f9;
+  --color-surface:       #ffffff;
+  --color-text:          #1e1e2a;
+  --color-muted:         #6b7280;
+  --color-border:        #e5e7eb;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.12);
+  --shadow-glow: 0 0 24px rgba(79,140,255,0.15);
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  /* ── Shapes ── */
+  --radius:     12px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  /* ── Motion ── */
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  --bounce:     0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --color-primary:       #7c9aff;
+  --color-primary-dark:  #5b7de6;
+  --color-primary-light: #9ab4ff;
+  --color-accent:        #64b5f6;
+  --color-accent-light:  #90caf9;
+  --color-bg:            #0f0f1a;
+  --color-surface:       #1a1a2e;
+  --color-text:          #e8eaf0;
+  --color-muted:         #9ca3af;
+  --color-border:        #2d2d44;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 24px rgba(100,181,246,0.15);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background var(--transition), color var(--transition);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: #f7f8fa;
-  animation: fadeInBody 0.7s ease;
 }
 
-@keyframes fadeInBody {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
+p  { margin: 0; color: var(--color-muted); line-height: 1.7; }
 
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover { color: var(--color-accent-light); }
+
+/* ── Buttons ── */
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  background-color: #1a1a1a;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.25s;
+  border: none;
+  outline: none;
+  transition: all var(--transition);
 }
-button:hover {
-  border-color: #646cff;
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--color-muted); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Page wrapper (fade in) ── */
+.page-enter {
+  animation: pageFadeIn 0.5s ease both;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ── Utility ── */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-sm { gap: 8px; }
+.gap-md { gap: 16px; }
 
 @media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+  :root { color: var(--color-text); background-color: var(--color-bg); }
 }

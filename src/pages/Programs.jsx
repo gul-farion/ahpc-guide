@@ -1,48 +1,48 @@
+import { motion } from "framer-motion";
 import "./Programs.css";
 import programs from "../assets/programs/Programs.json";
 
-
-const ProgramCard = ({
-  title,
-  subtitle,
-  image,
-  theme,
-  code,
-  subcode,
-  dateNine,
-  dateEleven,
-  desc
-}) => (
-  <div className={`programs__card programs__card--${theme}`}>
-    <div className="programs__card-content">
-      <div className="programs__card-info">
-        <div className="programs__card-dates">
-          <span className="programs__card-dates-text programs__card-nine">{dateNine}</span>
-          <span className="programs__card-dates-text programs__card-eleven">{dateEleven}</span>
-        </div>
-        <div style={{fontFamily: 'Jost'}} className="programs__card-title">{title}</div>
-        <div style={{fontFamily: 'Jost'}} className="programs__card-subtitle">{subtitle}</div>
-        <div className="programs__card-codes">
-          <span className="programs__card-code">{code}</span>
-          <span className="programs__card-code">{subcode}</span>
-        </div>
-        <div className="programs__card-wrap">
-          <div className="programs__card-desc">{desc}</div>
-          <img src={image} alt={title} className="programs__card-image" /> 
-        </div>
-      </div>
-      {/* <div className="programs__card-image-wrap">
-      </div> */}
-    </div>
-  </div>
-);
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i = 0) => ({
+    opacity: 1, y: 0,
+    transition: { duration: 0.5, delay: i * 0.1, ease: [0.34, 1.56, 0.64, 1] },
+  }),
+};
 
 const Programs = () => (
   <main className="programs">
-    <h2 style={{fontSize: '2rem'}}>Специальности</h2>
+    <h2>Специальности</h2>
     <div className="programs__list">
-      {programs.map((prog) => (
-        <ProgramCard key={prog.title} {...prog} />
+      {programs.map((prog, idx) => (
+        <motion.div
+          key={prog.title}
+          className={`programs__card programs__card--${prog.theme}`}
+          custom={idx}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-40px" }}
+          variants={fadeUp}
+        >
+          <div className="programs__card-content">
+            <div className="programs__card-info">
+              <div className="programs__card-dates">
+                <span className="programs__card-dates-text">{prog.dateNine}</span>
+                <span className="programs__card-dates-text">{prog.dateEleven}</span>
+              </div>
+              <p className="programs__card-title">{prog.title}</p>
+              <h3 className="programs__card-subtitle">{prog.subtitle}</h3>
+              <div className="programs__card-codes">
+                <span className="programs__card-code">{prog.code}</span>
+                <span className="programs__card-code">{prog.subcode}</span>
+              </div>
+              <p className="programs__card-desc">{prog.desc}</p>
+            </div>
+            {prog.image && (
+              <img src={prog.image} alt={prog.title} className="programs__card-image" />
+            )}
+          </div>
+        </motion.div>
       ))}
     </div>
   </main>

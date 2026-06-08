@@ -1,111 +1,422 @@
-.tour-guide {
-  min-height: 100vh;
-  background: #f7f8fa;
-  padding-bottom: 56px;
-  animation: fadeIn 0.7s ease;
-}
+/* ============================================
+   TOUR GUIDE — Modern Fullscreen Immersive UI
+   ============================================ */
 
-.tour-guide__carousel {
-  /* width: 100%; */
-  min-height: 100vh;
-  /* position: relative; */
-}
-
-.carousel {
+.tg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
   height: 100vh;
-  width: 100vw;
+  background: #000;
+  overflow: hidden;
+  z-index: 50;
 }
 
-.slider-wrapper {
-  height: 100vh;
+/* Hide mobile nav while in tour */
+.tg ~ .mobile-nav {
+  display: none;
 }
 
-.slider-wrapper img {
-  object-fit: contain;
-}
-
-.tour-guide__slide {
+/* === Swiper === */
+.tg__swiper {
+  width: 100%;
   height: 100%;
-  width: 100vw;
-  /* display: flex;
+}
 
-
+.tg__slide {
+  position: relative;
+  width: 100%;
   height: 100%;
-  width: 100vw;
+  background: #000;
+}
+
+.tg__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* === Gradients for legibility === */
+.tg__gradient-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tg__gradient-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* === Top bar === */
+.tg__topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  z-index: 10;
+}
+
+.tg__icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  height: 100vh;
-  width: 100vw;
-  box-sizing: border-box; */
+  transition: all 0.2s ease;
+  padding: 0;
 }
 
-.tour-guide__header {
+.tg__icon-btn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.tg__counter {
   display: flex;
-  height: 100vh;
-  width: 100vw;
-  padding: 16px;
-  background: #4f8cff;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
   color: #fff;
-  border-radius: 0 0 24px 24px;
-  box-shadow: 0 4px 24px rgba(79, 140, 255, 0.12);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.tour-guide__menu-btn {
-  background: none;
-  border: none;
-  font-size: 2rem;
+.tg__counter-current {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.tg__counter-divider {
+  opacity: 0.5;
+  margin: 0 2px;
+}
+
+.tg__counter-total {
+  opacity: 0.7;
+}
+
+/* === Title overlay (bottom) === */
+.tg__title-overlay {
+  position: absolute;
+  bottom: 110px;
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+}
+
+.tg__title {
   color: #fff;
-  margin-right: 12px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.tg__info-link {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
 }
 
-.tour-guide__overlay-btn {
-  
+.tg__info-link:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.28);
 }
 
-.tour-guide__scene {
+/* === Branch switcher pill === */
+.tg__branch-switch {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.tg__branch-switch span {
+  display: inline-block;
+  padding: 8px 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.tg__branch-switch span.active {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* === Swipe hint === */
+.tg__swipe-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  pointer-events: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 24px;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* === Swiper pagination override === */
+.tg .swiper-pagination {
+  bottom: 90px !important;
+}
+
+.tg .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+  width: 6px;
+  height: 6px;
+}
+
+.tg .swiper-pagination-bullet-active {
+  background: #fff;
+  width: 8px;
+  height: 8px;
+}
+
+/* === Modal === */
+.tg__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+
+.tg__modal {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  padding: 12px 24px 32px 24px;
+  max-height: 75vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.tg__modal--menu {
+  max-height: 80vh;
+}
+
+.tg__modal-handle {
+  width: 40px;
+  height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+  margin: 0 auto 18px auto;
+}
+
+.tg__modal-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+  letter-spacing: -0.3px;
+}
+
+.tg__modal-subtitle {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 18px 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tg__modal-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+  margin: 0 0 24px 0;
+}
+
+.tg__modal-close {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #2e2c84, #1b196b);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.tg__modal-close:active {
+  transform: scale(0.97);
+}
+
+/* === Menu list === */
+.tg__menu-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin: 24px 0 16px 0;
+  gap: 10px;
+  margin-top: 4px;
 }
 
-.tour-guide__image {
-  width: 90vw;
-  max-width: 340px;
-  border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  margin-bottom: 12px;
-  object-fit: cover;
-}
-
-.tour-guide__controls {
+.tg__menu-item {
   display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin: 16px 0;
-}
-
-.tour-guide__controls button {
-  background: #4f8cff;
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  font-size: 1.5rem;
-  box-shadow: 0 2px 8px rgba(79, 140, 255, 0.08);
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  background: #f7f8fa;
+  border: 2px solid transparent;
+  border-radius: 14px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
 }
 
-.tour-guide__controls button:disabled {
-  background: #eaf4ff;
-  color: #aaa;
-  cursor: not-allowed;
+.tg__menu-item.active {
+  background: #eaf0ff;
+  border-color: #2e2c84;
 }
 
-.tour-guide__controls button:not(:disabled):active {
-  transform: scale(0.95);
+.tg__menu-item:active {
+  transform: scale(0.98);
+}
+
+.tg__menu-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.tg__menu-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tg__menu-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2e2c84;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.tg__menu-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dark mode tweaks */
+[data-theme="dark"] .tg__modal {
+  background: #1e1e1e;
+  color: #fff;
+}
+
+[data-theme="dark"] .tg__modal-title {
+  color: #fff;
+}
+
+[data-theme="dark"] .tg__modal-desc {
+  color: #ccc;
+}
+
+[data-theme="dark"] .tg__menu-item {
+  background: #2a2a2a;
+}
+
+[data-theme="dark"] .tg__menu-item.active {
+  background: #1a1a4a;
+  border-color: #64b5f6;
+}
+
+[data-theme="dark"] .tg__menu-name {
+  color: #fff;
+}
+
+[data-theme="dark"] .tg__menu-num {
+  color: #64b5f6;
+}
+
+[data-theme="dark"] .tg__modal-handle {
+  background: #444;
 }

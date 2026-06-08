@@ -1,34 +1,28 @@
 import { NavLink } from "react-router-dom";
 import "./MobileNav.css";
+// Import SVGs as URLs (Vite will process them)
+import homeIcon from "../assets/icons/home.svg";
+import staffIcon from "../assets/icons/staff.svg";
+import programsIcon from "../assets/icons/programs.svg";
+import galleryIcon from "../assets/icons/gallery.svg";
+import tourIcon from "../assets/icons/tour.svg";
 
 const MobileNav = () => (
   <nav className="mobile-nav">
     <NavLink to="/" className={({ isActive }) => (isActive ? "active" : "")}>
-      <img className="mobile-nav__icons" src="/src/assets/icons/home.svg" alt="Главная" />
+      <img className="mobile-nav__icons" src={homeIcon} alt="Главная" />
     </NavLink>
-    <NavLink
-      to="/staff"
-      className={({ isActive }) => (isActive ? "active" : "")}
-    >
-      <img className="mobile-nav__icons" src="/src/assets/icons/staff.svg" alt="Сотрудники" />
+    <NavLink to="/staff" className={({ isActive }) => (isActive ? "active" : "")}> 
+      <img className="mobile-nav__icons" src={staffIcon} alt="Сотрудники" />
     </NavLink>
-    <NavLink
-      to="/programs"
-      className={({ isActive }) => (isActive ? "active" : "")}
-    >
-      <img className="mobile-nav__icons" src="/src/assets/icons/programs.svg" alt="Специальности" />
+    <NavLink to="/programs" className={({ isActive }) => (isActive ? "active" : "")}> 
+      <img className="mobile-nav__icons" src={programsIcon} alt="Специальности" />
     </NavLink>
-    <NavLink
-      to="/gallery"
-      className={({ isActive }) => (isActive ? "active" : "")}
-    >
-      <img className="mobile-nav__icons" src="/src/assets/icons/gallery.svg" alt="Галерея" />
+    <NavLink to="/gallery" className={({ isActive }) => (isActive ? "active" : "")}> 
+      <img className="mobile-nav__icons" src={galleryIcon} alt="Галерея" />
     </NavLink>
-    <NavLink
-      to="/tour"
-      className={({ isActive }) => (isActive ? "active" : "")}
-    >
-      <img className="mobile-nav__icons" src="/src/assets/icons/tour.svg" alt="Тур" />
+    <NavLink to="/tour" className={({ isActive }) => (isActive ? "active" : "")}> 
+      <img className="mobile-nav__icons" src={tourIcon} alt="Тур" />
     </NavLink>
   </nav>
 );
