@@ -1,9 +1,15 @@
 [
   {
     "type": "cabinet",
-    "name": "Актовый зал",
+    "name": "Конференц-зал",
     "description": "Просторное помещение для мероприятий и собраний.",
     "image": "/src/assets/gallery/cabs/assembly.jpg"
+  },
+  {
+    "type": "cabinet",
+    "name": "Актовый зал",
+    "description": "",
+    "image": "/src/assets/gallery/cabs/act.jpg"
   },
   {
     "type": "cabinet",

@@ -24,6 +24,11 @@ const Programs = () => (
           viewport={{ once: true, margin: "-40px" }}
           variants={fadeUp}
         >
+          {prog.image && (
+            <div className="programs__card-image-wrap">
+              <img src={prog.imageUrl} alt={prog.title} className="programs__card-image" />
+            </div>
+          )}
           <div className="programs__card-content">
             <div className="programs__card-info">
               <div className="programs__card-dates">
@@ -36,12 +41,13 @@ const Programs = () => (
                 <span className="programs__card-code">{prog.code}</span>
                 <span className="programs__card-code">{prog.subcode}</span>
               </div>
-              <p className="programs__card-desc">{prog.desc}</p>
             </div>
             {prog.image && (
-              <img src={prog.image} alt={prog.title} className="programs__card-image" />
+              <img src={prog.image} alt={prog.title} className="programs__card-icon" />
             )}
           </div>
+              <p className="programs__card-desc">{prog.desc}</p>
+
         </motion.div>
       ))}
     </div>

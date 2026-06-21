@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import "./MobileNav.css";
 // Import SVGs as URLs (Vite will process them)
 import homeIcon from "../assets/icons/home.svg";
@@ -7,7 +7,15 @@ import programsIcon from "../assets/icons/programs.svg";
 import galleryIcon from "../assets/icons/gallery.svg";
 import tourIcon from "../assets/icons/tour.svg";
 
-const MobileNav = () => (
+const MobileNav = () => {
+  const location = useLocation();
+  
+  // Hide nav on tour guide page
+  if (location.pathname === "/tour") {
+    return null;
+  }
+
+  return (
   <nav className="mobile-nav">
     <NavLink to="/" className={({ isActive }) => (isActive ? "active" : "")}>
       <img className="mobile-nav__icons" src={homeIcon} alt="Главная" />
@@ -25,6 +33,7 @@ const MobileNav = () => (
       <img className="mobile-nav__icons" src={tourIcon} alt="Тур" />
     </NavLink>
   </nav>
-);
+  );
+};
 
 export default MobileNav;
