@@ -17,6 +17,7 @@ const TourGuide = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [showHint, setShowHint] = useState(true);
+  const [isPortrait, setIsPortrait] = useState(true);
   const swiperRef = useRef(null);
 
   const filteredLocations =
@@ -43,6 +44,33 @@ const TourGuide = () => {
     setActiveIndex(index);
     setMenuOpen(false);
   };
+
+  // Orientation detection
+  useEffect(() => {
+    const mql = window.matchMedia("(orientation: portrait)");
+    setIsPortrait(mql.matches);
+    const handler = (e) => setIsPortrait(e.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, []);
+
+  // Portrait overlay
+  if (isPortrait) {
+    return (
+      <div className="tg__rotate-block">
+        <div className="tg__rotate-icon">
+          <svg viewBox="0 0 64 64" width="80" height="80" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="16" y="8" width="32" height="48" rx="6" transform="rotate(90 32 32)" />
+            <path d="M30 44h4" strokeWidth="4" />
+            <path d="M24 20l-6 6 6 6" />
+            <path d="M40 20l6 6-6 6" />
+          </svg>
+        </div>
+        <h3 className="tg__rotate-title">Поверните устройство</h3>
+        <p className="tg__rotate-desc">Для просмотра тура переверните телефон в горизонтальное положение</p>
+      </div>
+    );
+  }
 
   return (
     <main className="tg">

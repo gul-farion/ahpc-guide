@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import "./Home.css";
 import HeroVideo from "../components/HeroVideo";
+import homeCarousel from "../assets/projectsCarousel/homeCarousel.json";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -44,7 +45,7 @@ const Home = () => (
         {[
           { num: "2000+", label: "Студентов" },
           { num: "50+", label: "Преподавателей" },
-          { num: "20", label: "Направлений" },
+          { num: "10+", label: "Направлений" },
         ].map((s, i) => (
           <motion.div
             key={s.label}
@@ -80,6 +81,47 @@ const Home = () => (
         <p className="home__quote">
           Поступая к нам, вы открываете двери в мир знаний, профессионального роста и ярких студенческих впечатлений.
         </p>
+      </motion.section>
+
+      {/* Student projects */}
+      <motion.section
+        className="home__card home__card--projects"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        variants={fadeUp}
+      >
+        <span className="home__tag">Студенты</span>
+        <h2>Проекты сделанные нашими студентами за этот год</h2>
+        <div className="home__projects-grid">
+          {homeCarousel.map((project, idx) => (
+            <motion.div
+              key={idx}
+              className="home__project-card"
+              custom={idx}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              variants={fadeUp}
+            >
+              <div className="home__project-img-wrap">
+                <img src={project.image} alt={project.title} />
+              </div>
+              <div className="home__project-info">
+                <h2>{project.title}</h2>
+                <p>{project.description}</p>
+                {project.link && (
+                  <button
+                    className="home__project-link"
+                    onClick={() => window.open(project.url, "_blank")}
+                  >
+                    Перейти на сайт
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </motion.section>
 
       {/* Contacts */}

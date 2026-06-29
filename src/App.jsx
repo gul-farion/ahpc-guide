@@ -9,8 +9,6 @@ import Programs from './pages/Programs';
 import Gallery from './pages/Gallery';
 import TourGuide from './tour/TourGuide';
 // New pages
-import Timeline from './pages/Timeline';
-import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
 // Mobile detection hook
 import { useIsMobile } from './hooks/useIsMobile';
@@ -47,8 +45,6 @@ function App() {
           <Route path="/programs" element={<Programs />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/tour" element={<TourGuide />} />
-          <Route path="/timeline" element={<Timeline />} />
-          <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </PageWrapper>
